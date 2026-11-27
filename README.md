@@ -121,12 +121,14 @@ $$\text{Nível Geral} = \max(\text{Nível}_{\text{TVOC}},\, \text{Nível}_{\text
 ```plaintext
 Monitoramento-Qualidade-do-Ar-Esp32/
 ├── firmware/
-│   └── main.ino          # Firmware C++ completo para ESP32 (SGP30, MQ-135, ThingSpeak)
+│   ├── main.ino              # Firmware C++ completo para ESP32 (SGP30, MQ-135, ThingSpeak)
+│   └── secrets.example.h     # Modelo de credenciais (copiar para secrets.h)
 ├── web/
-│   ├── index.html        # Estrutura semântica SPA do Dashboard com abas e badges
-│   ├── styles.css        # Estilos customizados Dark Mode, animações LED e glassmorphism
-│   └── app.js            # Integração ThingSpeak, gráficos Chart.js, alarmes e CSV
-└── README.md             # Documentação técnica e arquitetural completa do projeto
+│   ├── index.html            # Estrutura semântica SPA do Dashboard com abas e badges
+│   ├── styles.css            # Estilos customizados Dark Mode, animações LED e glassmorphism
+│   └── app.js                # Integração ThingSpeak, gráficos Chart.js, alarmes e CSV
+├── .gitignore                # Impede o envio de secrets.h e arquivos temporários
+└── README.md                 # Documentação técnica e arquitetural completa do projeto
 ```
 
 ---
@@ -161,12 +163,13 @@ Monitoramento-Qualidade-do-Ar-Esp32/
 3. Instale as bibliotecas necessárias pelo Gerenciador de Bibliotecas:
    - **Adafruit SGP30 Sensor** (by Adafruit)
    - **Adafruit BusIO** (dependência automática)
-4. Abra o arquivo `firmware/main.ino`.
-5. Se necessário, ajuste as credenciais Wi-Fi no código:
+4. Abra a pasta `firmware/`, copie o arquivo `secrets.example.h` para `secrets.h` e preencha suas credenciais (o arquivo `secrets.h` é ignorado pelo Git):
    ```cpp
-   const char* ssid = "SEU_SSID";
-   const char* password = "SUA_SENHA";
+   const char* WIFI_SSID = "SEU_SSID";
+   const char* WIFI_PASSWORD = "SUA_SENHA";
+   const char* THINGSPEAK_WRITE_API_KEY = "SUA_WRITE_API_KEY";
    ```
+5. Abra o arquivo `firmware/main.ino` no Arduino IDE.
 6. Selecione a placa **ESP32 Dev Module**, conecte o cabo USB e clique em **Carregar (Upload)**.
 7. Abra o Serial Monitor a **115200 baud** para acompanhar a calibração de 30s e o envio dos pacotes.
 

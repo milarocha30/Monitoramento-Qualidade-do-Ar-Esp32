@@ -1,0 +1,13 @@
+# Credenciais locais do firmware (nao versionar)
+firmware/secrets.h
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Arquivos de sistema e build
+.DS_Store
+Thumbs.db
+*.bin
+*.elf
+build/

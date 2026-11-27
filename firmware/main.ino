@@ -3,11 +3,12 @@
 #include <HTTPClient.h>
 #include <Wire.h>
 #include "Adafruit_SGP30.h"
+#include "secrets.h"
 
-const char* ssid = "iPhone de Mila";
-const char* password = "bomdia23";
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
-const char* writeAPIKey = "NTU3RFPU4516AJ7Z";
+const char* writeAPIKey = THINGSPEAK_WRITE_API_KEY;
 const char* serverName = "https://api.thingspeak.com/update";
 const unsigned long INTERVALO_ENVIO = 20000;
 unsigned long ultimoEnvio = 0;
