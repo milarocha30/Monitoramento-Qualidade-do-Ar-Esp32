@@ -1,302 +1,381 @@
 /* ==========================================================================
-   Smart Air IoT - Ultra-Modern Glassmorphism Dark Mode & Neon Accent Styles
+   Smart Air — Clean Light Theme Design System
    ========================================================================== */
 
 :root {
-  --color-neon-emerald: #10b981;
-  --color-neon-sky: #38bdf8;
-  --color-neon-amber: #f59e0b;
-  --color-neon-orange: #f97316;
-  --color-neon-rose: #f43f5e;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --brand-green: #059669;
+  --brand-sky: #0284c7;
+  --brand-teal: #0d9488;
 }
 
-/* Background Atmosphere */
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background-color: #030712; /* Deepest Zinc / Slate 950 */
-  background-image: 
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.04) 0%, transparent 40%);
-  background-attachment: fixed;
-  color: #f1f5f9;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   Glassmorphism System
+   Cards & Surfaces
    ========================================================================== */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 12px 32px -4px rgba(0, 0, 0, 0.5);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.glass-panel:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    0 16px 40px -6px rgba(0, 0, 0, 0.6);
-}
-
-.glass-header {
-  background: rgba(3, 7, 18, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.glass-subcard {
-  background: rgba(2, 6, 23, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
+.chart-panel {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem;
 }
 
 /* ==========================================================================
-   Pill-Buttons Animated Navigation
+   Segmented Navigation
    ========================================================================== */
-.nav-pill-wrapper {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 4px;
-  border-radius: 9999px;
-  display: inline-flex;
-  gap: 4px;
-}
-
-.tab-pill-button {
-  position: relative;
+.nav-segmented {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: 9999px;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.55rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #94a3b8;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #475569;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 36px;
+}
+
+.nav-tab:hover:not(.active) {
+  color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.nav-tab.active {
+  background-color: #ffffff;
+  color: #065f46;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.nav-tab:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 1px;
+}
+
+.nav-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.125rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.nav-count-badge.has-alerts {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* ==========================================================================
+   Semantic Status Badges & Icon Boxes (Text + Icon + Color)
+   ========================================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-neutral {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+/* Level 0: Excelente */
+.status-level-0 {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+.icon-level-0 {
+  background-color: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+/* Level 1: Boa */
+.status-level-1 {
+  background-color: #f0f9ff;
+  color: #075985;
+  border-color: #bae6fd;
+}
+.icon-level-1 {
+  background-color: #f0f9ff;
+  color: #0284c7;
+  border-color: #bae6fd;
+}
+
+/* Level 2: Moderada */
+.status-level-2 {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+.icon-level-2 {
+  background-color: #fffbeb;
+  color: #d97706;
+  border-color: #fde68a;
+}
+
+/* Level 3: Ruim */
+.status-level-3 {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+.icon-level-3 {
+  background-color: #fff7ed;
+  color: #ea580c;
+  border-color: #fed7aa;
+}
+
+/* Level 4: Muito ruim */
+.status-level-4 {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+.icon-level-4 {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+/* ==========================================================================
+   Alert Banners (Levels 2, 3, 4)
+   ========================================================================== */
+.alert-banner-level-2 {
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #d97706;
+}
+
+.alert-banner-level-3 {
+  background-color: #fff7ed;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #ea580c;
+}
+
+.alert-banner-level-4 {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #dc2626;
+}
+
+/* ==========================================================================
+   5-Tier Classification Visual Scale
+   ========================================================================== */
+.scale-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.scale-bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.scale-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.scale-tier.is-current .scale-label {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.scale-tier.is-current .scale-bar {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px currentColor;
+}
+
+/* ==========================================================================
+   Trend Chips
+   ========================================================================== */
+.trend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   border: 1px solid transparent;
 }
 
-.tab-pill-button:hover:not(.active) {
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.05);
+.trend-neutral {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
 }
 
-.tab-pill-button.active {
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(56, 189, 248, 0.12) 100%);
-  border-color: rgba(16, 185, 129, 0.5);
-  box-shadow: 
-    0 0 16px -2px rgba(16, 185, 129, 0.35),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+.trend-up {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
 }
 
-/* ==========================================================================
-   Neon Status & Glow Palette
-   ========================================================================== */
-
-/* EXCELENTE (Emerald Neon) */
-.neon-glow-emerald {
-  color: #34d399;
-  text-shadow: 0 0 18px rgba(16, 185, 129, 0.6), 0 0 35px rgba(16, 185, 129, 0.3);
-}
-.badge-neon-emerald {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
-}
-
-/* BOA (Cyan / Sky Neon) */
-.neon-glow-sky {
-  color: #38bdf8;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.6), 0 0 35px rgba(56, 189, 248, 0.3);
-}
-.badge-neon-sky {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-}
-
-/* MODERADA (Amber Neon) */
-.neon-glow-amber {
-  color: #fbbf24;
-  text-shadow: 0 0 18px rgba(245, 158, 11, 0.6), 0 0 35px rgba(245, 158, 11, 0.3);
-}
-.badge-neon-amber {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.5);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
-}
-
-/* RUIM (Orange Neon) */
-.neon-glow-orange {
-  color: #fb923c;
-  text-shadow: 0 0 20px rgba(249, 115, 22, 0.65), 0 0 40px rgba(249, 115, 22, 0.35);
-}
-.badge-neon-orange {
-  background: rgba(249, 115, 22, 0.16);
-  color: #fb923c;
-  border: 1px solid rgba(249, 115, 22, 0.55);
-  box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
-}
-
-/* MUITO RUIM / ALERTA CRÍTICO (Rose Neon) */
-.neon-glow-rose {
-  color: #fb7185;
-  text-shadow: 0 0 22px rgba(244, 63, 94, 0.75), 0 0 45px rgba(244, 63, 94, 0.45);
-  animation: rose-pulse 1.5s infinite ease-in-out;
-}
-.badge-neon-rose {
-  background: rgba(244, 63, 94, 0.18);
-  color: #fb7185;
-  border: 1px solid rgba(244, 63, 94, 0.65);
-  box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
-}
-
-@keyframes rose-pulse {
-  0%, 100% { opacity: 0.95; filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.8)); }
-  50% { opacity: 1; filter: drop-shadow(0 0 24px rgba(244, 63, 94, 1)); }
+.trend-down {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
 }
 
 /* ==========================================================================
-   Alert Banners with Pulsing Borders
+   ESP32 Hardware LED Tiles (Secondary Status)
    ========================================================================== */
-.alert-banner-amber {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(15, 23, 42, 0.85) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.6);
-  box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.3);
-  animation: pulse-border-amber 2s infinite ease-in-out;
+.led-tile {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.65rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.alert-banner-rose {
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%);
-  border: 1px solid rgba(244, 63, 94, 0.75);
-  box-shadow: 0 0 45px -5px rgba(244, 63, 94, 0.45);
-  animation: pulse-border-rose 1.4s infinite ease-in-out;
+.led-tile.is-on-green {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
 }
 
-@keyframes pulse-border-amber {
-  0%, 100% { border-color: rgba(245, 158, 11, 0.4); box-shadow: 0 0 25px rgba(245, 158, 11, 0.2); }
-  50% { border-color: rgba(245, 158, 11, 0.9); box-shadow: 0 0 40px rgba(245, 158, 11, 0.4); }
+.led-tile.is-on-yellow {
+  background-color: #fffbeb;
+  border-color: #fcd34d;
 }
 
-@keyframes pulse-border-rose {
-  0%, 100% { border-color: rgba(244, 63, 94, 0.5); box-shadow: 0 0 30px rgba(244, 63, 94, 0.3); }
-  50% { border-color: rgba(244, 63, 94, 1); box-shadow: 0 0 55px rgba(244, 63, 94, 0.6); }
+.led-tile.is-on-red {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.led-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.led-dot.led-active-green {
+  background-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+}
+
+.led-dot.led-active-yellow {
+  background-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+}
+
+.led-dot.led-active-red {
+  background-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
 }
 
 /* ==========================================================================
-   Hardware LED Simulation Lights
+   Period Filter Buttons
    ========================================================================== */
-.led-active-green {
-  background-color: #10b981 !important;
-  box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.9), 0 0 30px 8px rgba(16, 185, 129, 0.35) !important;
-  animation: led-glow 2s infinite ease-in-out;
+.period-filter-btn {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  min-height: 34px;
 }
 
-.led-active-yellow {
-  background-color: #f59e0b !important;
-  box-shadow: 0 0 14px 3px rgba(245, 158, 11, 0.9), 0 0 30px 8px rgba(245, 158, 11, 0.35) !important;
-  animation: led-glow 1.5s infinite ease-in-out;
+.period-filter-btn:hover:not(.active) {
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 
-.led-active-red {
-  background-color: #f43f5e !important;
-  box-shadow: 0 0 18px 4px rgba(244, 63, 94, 1), 0 0 36px 10px rgba(244, 63, 94, 0.45) !important;
-  animation: led-alarm-fast 0.75s infinite ease-in-out;
-}
-
-@keyframes led-glow {
-  0%, 100% { opacity: 0.85; filter: brightness(1); }
-  50% { opacity: 1; filter: brightness(1.3); }
-}
-
-@keyframes led-alarm-fast {
-  0%, 100% { opacity: 0.7; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1.1); }
+.period-filter-btn.active {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
 }
 
 /* ==========================================================================
-   Progress Bars with Neon Gradients
+   Table & Scrollbars
    ========================================================================== */
-.neon-prog-eco2 {
-  background: linear-gradient(90deg, #059669 0%, #10b981 70%, #34d399 100%);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+tbody tr {
+  transition: background-color 0.12s ease;
 }
 
-.neon-prog-tvoc {
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 70%, #7dd3fc 100%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+tbody tr:hover {
+  background-color: #f8fafc;
 }
 
-.neon-prog-mq135 {
-  background: linear-gradient(90deg, #d97706 0%, #f59e0b 70%, #fcd34d 100%);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
-}
-
-.neon-prog-warn {
-  background: linear-gradient(90deg, #f59e0b 0%, #f97316 100%);
-  box-shadow: 0 0 14px rgba(249, 115, 22, 0.5);
-}
-
-.neon-prog-danger {
-  background: linear-gradient(90deg, #f97316 0%, #f43f5e 100%);
-  box-shadow: 0 0 16px rgba(244, 63, 94, 0.6);
-}
-
-/* ==========================================================================
-   Sparkline SVG Trends
-   ========================================================================== */
-.sparkline-svg {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
-}
-
-/* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(3, 7, 18, 0.8);
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.9);
-}
-
-/* Chart Toggle Button States */
-.chart-toggle-btn.inactive {
-  opacity: 0.4;
-  background-color: transparent !important;
-  border-color: rgba(51, 65, 85, 0.6) !important;
-  color: #64748b !important;
-}
-
-/* Table Hover Highlight */
-tbody tr {
-  transition: background-color 0.15s ease;
-}
-
-tbody tr:hover {
-  background-color: rgba(30, 41, 59, 0.45);
+  background: #94a3b8;
 }

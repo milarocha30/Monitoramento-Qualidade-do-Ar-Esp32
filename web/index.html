@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Air | Dashboard IoT</title>
-  <meta name="description" content="Smart Air - Dashboard IoT Single Page Application para monitoramento em tempo real da qualidade do ar com ESP32, SGP30, MQ-135 e ThingSpeak." />
-  
+  <title>Smart Air | Monitoramento da Qualidade do Ar</title>
+  <meta name="description" content="Smart Air — Painel de monitoramento da qualidade do ar em ambientes internos com ESP32, SGP30, MQ-135 e ThingSpeak." />
+
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z'/></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23059669'><path d='M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z'/></svg>" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             brand: {
               50: '#ecfdf5',
+              100: '#d1fae5',
               500: '#10b981',
               600: '#059669',
               700: '#047857',
@@ -34,7 +34,7 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <!-- FontAwesome Icons -->
@@ -46,547 +46,660 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
-  <!-- Top Navigation Header with Glassmorphism -->
-  <header class="sticky top-0 z-50 glass-header shadow-2xl">
+  <!-- ======================================================================= -->
+  <!-- TOP NAVIGATION HEADER                                                   -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Logo & Branding -->
-        <div class="flex items-center space-x-3.5">
-          <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-sky-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 ring-1 ring-white/30">
-            <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-slate-950 shadow-sm animate-pulse"></div>
+      <div class="flex items-center justify-between gap-3 h-16 sm:h-[68px]">
+
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <i class="fa-solid fa-leaf text-base" aria-hidden="true"></i>
           </div>
-          <div>
-            <div class="flex items-center space-x-2.5">
-              <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
-                Smart Air
-              </span>
-              <span class="px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
-                Dashboard IoT
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">Smart Air</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Ambiente Interno
               </span>
             </div>
-            <p class="text-xs text-slate-400 hidden sm:flex items-center gap-1.5 mt-0.5">
-              <span>Monitoramento Ambiental Inteligente</span>
-              <span class="text-slate-600">•</span>
-              <span class="text-slate-400">ESP32 + SGP30 + MQ-135</span>
+            <p class="text-xs text-slate-500 hidden lg:block truncate">
+              ESP32 &bull; SGP30 &bull; MQ-135 &bull; Canal #3577130
             </p>
           </div>
         </div>
 
-        <!-- Pill Navigation Bar (Desktop & Tablet) -->
-        <div class="hidden md:flex items-center">
-          <div class="nav-pill-wrapper">
-            <button id="tab-dashboard" class="tab-pill-button active" onclick="switchTab('dashboard')">
-              <i class="fa-solid fa-chart-line text-emerald-400 text-xs"></i>
+        <!-- Primary Navigation (Desktop & Tablet) -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center">
+          <div class="nav-segmented" role="tablist">
+            <button id="tab-dashboard" type="button" role="tab" aria-selected="true" aria-controls="view-dashboard" class="nav-tab active" onclick="switchTab('dashboard')">
+              <i class="fa-solid fa-gauge-high text-xs" aria-hidden="true"></i>
               <span>Dashboard</span>
             </button>
-            <button id="tab-history" class="tab-pill-button" onclick="switchTab('history')">
-              <i class="fa-solid fa-wave-square text-sky-400 text-xs"></i>
+            <button id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="view-history" class="nav-tab" onclick="switchTab('history')">
+              <i class="fa-solid fa-table-list text-xs" aria-hidden="true"></i>
               <span>Medições</span>
-              <span id="history-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-800 text-slate-300 font-mono">30</span>
+              <span id="history-badge" class="nav-count-badge">0</span>
             </button>
-            <button id="tab-alerts" class="tab-pill-button" onclick="switchTab('alerts')">
-              <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
+            <button id="tab-alerts" type="button" role="tab" aria-selected="false" aria-controls="view-alerts" class="nav-tab" onclick="switchTab('alerts')">
+              <i class="fa-solid fa-triangle-exclamation text-xs" aria-hidden="true"></i>
               <span>Alertas</span>
-              <span id="alerts-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">0</span>
+              <span id="alerts-count-badge" class="nav-count-badge">0</span>
             </button>
           </div>
-        </div>
+        </nav>
 
-        <!-- Status & Telemetry Controls -->
-        <div class="flex items-center space-x-2.5 sm:space-x-3">
-          
-          <!-- ThingSpeak Polling Pulse Indicator -->
-          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-white/10 text-xs shadow-inner">
-            <span class="relative flex h-2.5 w-2.5">
-              <span id="ping-indicator" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span id="status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
+        <!-- Connection Status & Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+
+          <!-- Connection & Polling Status Pill -->
+          <div id="connection-status-pill" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs" title="Estado da conexão com o ThingSpeak e atualização automática">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span id="ping-indicator" class="hidden"></span>
+              <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-400"></span>
             </span>
-            <span class="text-slate-400 hidden lg:inline">Polling:</span>
-            <span id="countdown-timer" class="font-mono font-bold text-emerald-400 text-xs">20s</span>
+            <span id="connection-label" class="font-medium text-slate-700 hidden xl:inline">Conectando</span>
+            <span class="text-slate-300 hidden xl:inline" aria-hidden="true">|</span>
+            <span id="header-last-update" class="text-slate-600 font-medium tabular-nums hidden sm:inline" title="Horário da última leitura recebida">--:--</span>
+            <span class="text-slate-300 hidden sm:inline" aria-hidden="true">&bull;</span>
+            <span id="countdown-timer" class="font-semibold text-slate-700 tabular-nums" title="Próxima atualização automática">20s</span>
           </div>
 
           <!-- Sound Alarm Toggle -->
-          <button id="btn-sound-toggle" title="Ativar/Desativar alerta sonoro" class="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-300 hover:text-white transition shadow-sm active:scale-95">
-            <i id="sound-icon" class="fa-solid fa-volume-high text-xs"></i>
+          <button
+            id="btn-sound-toggle"
+            type="button"
+            aria-label="Ativar ou desativar alertas sonoros"
+            aria-pressed="true"
+            title="Alertas sonoros ativados"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-1"
+          >
+            <i id="sound-icon" class="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
           </button>
 
-          <!-- Refresh Button -->
-          <button id="btn-refresh" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition active:scale-95">
-            <i id="refresh-icon" class="fa-solid fa-rotate text-xs"></i>
+          <!-- Manual Refresh Button -->
+          <button
+            id="btn-refresh"
+            type="button"
+            aria-label="Atualizar medições agora"
+            class="inline-flex items-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-1 active:translate-y-px"
+          >
+            <i id="refresh-icon" class="fa-solid fa-rotate text-xs" aria-hidden="true"></i>
             <span class="hidden sm:inline">Atualizar</span>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Pill Navigation Bar -->
-      <div class="md:hidden flex justify-center pb-3">
-        <div class="nav-pill-wrapper w-full justify-around">
-          <button id="tab-dashboard-mobile" class="tab-pill-button active flex-1 justify-center" onclick="switchTab('dashboard')">
-            <i class="fa-solid fa-chart-line text-emerald-400 text-xs"></i>
+      <!-- Mobile Navigation Bar -->
+      <nav aria-label="Navegação mobile" class="md:hidden pb-2.5">
+        <div class="nav-segmented w-full" role="tablist">
+          <button id="tab-dashboard-mobile" type="button" role="tab" aria-selected="true" aria-controls="view-dashboard" class="nav-tab flex-1 justify-center active" onclick="switchTab('dashboard')">
+            <i class="fa-solid fa-gauge-high text-xs" aria-hidden="true"></i>
             <span>Dashboard</span>
           </button>
-          <button id="tab-history-mobile" class="tab-pill-button flex-1 justify-center" onclick="switchTab('history')">
-            <i class="fa-solid fa-wave-square text-sky-400 text-xs"></i>
+          <button id="tab-history-mobile" type="button" role="tab" aria-selected="false" aria-controls="view-history" class="nav-tab flex-1 justify-center" onclick="switchTab('history')">
+            <i class="fa-solid fa-table-list text-xs" aria-hidden="true"></i>
             <span>Medições</span>
           </button>
-          <button id="tab-alerts-mobile" class="tab-pill-button flex-1 justify-center" onclick="switchTab('alerts')">
-            <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
+          <button id="tab-alerts-mobile" type="button" role="tab" aria-selected="false" aria-controls="view-alerts" class="nav-tab flex-1 justify-center" onclick="switchTab('alerts')">
+            <i class="fa-solid fa-triangle-exclamation text-xs" aria-hidden="true"></i>
             <span>Alertas</span>
+            <span id="alerts-count-badge-mobile" class="nav-count-badge">0</span>
           </button>
         </div>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT                                                            -->
+  <!-- ======================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Active Global Emergency Alert Banner (Shown when field4 == 1 or nivel >= 2) -->
-    <div id="global-alert-banner" class="hidden relative overflow-hidden rounded-3xl p-5 sm:p-6 shadow-2xl transition-all duration-300">
-      <div class="flex items-start space-x-4 sm:space-x-5">
-        <div id="alert-banner-icon-box" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
-          <i id="alert-banner-icon" class="fa-solid fa-triangle-exclamation text-2xl sm:text-3xl"></i>
+    <!-- Connection / Empty Data Notice Banner -->
+    <div id="data-state-banner" class="hidden rounded-xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="status" aria-live="polite">
+      <div class="flex items-start gap-3">
+        <div id="data-state-icon-box" class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+          <i id="data-state-icon" class="fa-solid fa-circle-info text-sm" aria-hidden="true"></i>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 id="alert-banner-title" class="text-lg sm:text-xl font-extrabold tracking-tight">ALERTA DE QUALIDADE DO AR</h3>
-            <div class="flex items-center gap-2">
-              <span id="alert-banner-time-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-black/40 text-slate-300 border border-white/10 flex items-center gap-1.5">
-                <i class="fa-regular fa-clock text-amber-400 text-xs"></i>
-                <span>Leitura: <strong id="alert-banner-elapsed" class="text-white">há instantes</strong></span>
-              </span>
-              <span id="alert-banner-badge" class="px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
-            </div>
-          </div>
-          <p id="alert-banner-message" class="text-xs sm:text-sm mt-1.5 text-slate-200 leading-relaxed"></p>
-          <div class="mt-3.5 flex flex-wrap gap-2 text-xs font-medium">
-            <span class="inline-flex items-center px-3 py-1 rounded-xl bg-black/40 border border-white/10 text-slate-200">
-              <i class="fa-solid fa-fan mr-1.5 text-sky-400"></i> Ação: Abra janelas e ative ventilação mecânica
-            </span>
-            <span class="inline-flex items-center px-3 py-1 rounded-xl bg-black/40 border border-white/10 text-slate-200">
-              <i class="fa-solid fa-shield-virus mr-1.5 text-amber-400"></i> Reduza fontes ativas de solventes e poluentes
-            </span>
-          </div>
+        <div>
+          <h2 id="data-state-title" class="text-sm font-semibold text-slate-900">Verificando conexão</h2>
+          <p id="data-state-message" class="text-xs text-slate-600 mt-0.5">Aguardando resposta da API ThingSpeak.</p>
         </div>
       </div>
+      <button type="button" onclick="fetchThingSpeakData()" class="self-start sm:self-center px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+        Tentar novamente
+      </button>
     </div>
 
-    <!-- ========================================== -->
-    <!-- TAB 1: DASHBOARD                           -->
-    <!-- ========================================== -->
-    <section id="view-dashboard" class="space-y-6">
-
-      <!-- Hero Section: General Air Quality Status & Hardware LED Monitor -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Air Quality Status Overview (2 Cols) -->
-        <div class="lg:col-span-2 rounded-3xl glass-panel p-6 sm:p-7 shadow-2xl relative overflow-hidden">
-          <div class="absolute -right-16 -top-16 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-16 -bottom-16 w-56 h-56 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <span class="text-xs font-bold text-slate-400 tracking-widest uppercase">Índice Geral de Qualidade</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2 mt-0.5">
-                Status Atual do Ambiente
-              </h2>
-            </div>
-            <!-- Dynamic Main Badge -->
-            <div id="general-status-badge" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl text-base font-extrabold tracking-wide border shadow-lg transition-all duration-300">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]"></span>
-              <span id="general-status-text">CARREGANDO...</span>
-            </div>
+    <!-- Active Alert Banner (Shown only when field4 == 1 or generalLevel >= 2) -->
+    <section id="global-alert-banner" class="hidden rounded-xl p-4 sm:p-5 transition-all" role="alert" aria-live="assertive">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="flex items-start gap-3.5 min-w-0">
+          <div id="alert-banner-icon-box" class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i id="alert-banner-icon" class="fa-solid fa-triangle-exclamation text-lg" aria-hidden="true"></i>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-            <!-- Classification Details -->
-            <div class="sm:col-span-2 space-y-3.5">
-              <p id="general-status-desc" class="text-slate-300 text-sm leading-relaxed">
-                Obtendo telemetria dos sensores SGP30 e MQ-135 via ThingSpeak...
-              </p>
-              
-              <!-- 5-Tier Level Visual Bar -->
-              <div class="space-y-2">
-                <div class="flex justify-between text-[11px] font-semibold text-slate-400">
-                  <span class="text-emerald-400">Excelente</span>
-                  <span class="text-sky-400">Boa</span>
-                  <span class="text-amber-400">Moderada</span>
-                  <span class="text-orange-400">Ruim</span>
-                  <span class="text-rose-400">Muito Ruim</span>
-                </div>
-                <div class="grid grid-cols-5 gap-1.5 h-3 rounded-full overflow-hidden bg-slate-950/80 p-0.5 border border-white/5">
-                  <div id="bar-step-0" class="rounded-full bg-emerald-500/30 transition-all duration-300"></div>
-                  <div id="bar-step-1" class="rounded-full bg-sky-500/30 transition-all duration-300"></div>
-                  <div id="bar-step-2" class="rounded-full bg-amber-500/30 transition-all duration-300"></div>
-                  <div id="bar-step-3" class="rounded-full bg-orange-500/30 transition-all duration-300"></div>
-                  <div id="bar-step-4" class="rounded-full bg-rose-500/30 transition-all duration-300"></div>
-                </div>
-              </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="alert-banner-title" class="text-sm sm:text-base font-bold text-slate-900">Alerta de qualidade do ar</h2>
+              <span id="alert-banner-badge" class="status-badge">Moderada</span>
+              <span class="text-xs text-slate-600 tabular-nums">
+                &bull; Leitura <strong id="alert-banner-elapsed" class="font-semibold text-slate-800">agora</strong>
+              </span>
             </div>
-
-            <!-- Last Reading Timestamp -->
-            <div class="flex flex-col justify-between glass-subcard rounded-2xl p-4 border border-white/10 shadow-inner">
-              <div class="text-xs text-slate-400 flex items-center gap-1.5">
-                <i class="fa-solid fa-satellite-dish text-sky-400 text-xs"></i> 
-                <span>Última Transmissão</span>
-              </div>
-              <div class="my-2">
-                <div id="last-updated-time" class="text-xl font-black font-mono text-white tracking-tight">--:--:--</div>
-                <div id="last-updated-date" class="text-xs text-slate-400 font-mono">--/--/----</div>
-              </div>
-              <div class="text-[11px] text-slate-400 flex items-center gap-1.5 pt-2 border-t border-white/10">
-                <i class="fa-solid fa-microchip text-emerald-400"></i>
-                <span>ESP32 WiFi Node</span>
-              </div>
-            </div>
+            <p id="alert-banner-message" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed"></p>
           </div>
         </div>
+        <button type="button" onclick="switchTab('alerts')" class="self-start shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/90 hover:bg-white border border-slate-300 text-xs font-semibold text-slate-800 transition">
+          <span>Ver detalhes</span>
+          <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
 
-        <!-- Hardware Mirror: ESP32 Diagnostic LEDs & State -->
-        <div class="rounded-3xl glass-panel p-6 sm:p-7 shadow-2xl flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
-              <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-lightbulb text-amber-400"></i>
-                <h3 class="font-bold text-sm text-slate-200">LEDs de Status do ESP32</h3>
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DASHBOARD                                                      -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="space-y-6" role="tabpanel" aria-labelledby="tab-dashboard">
+
+      <!-- ROW 1: Overview Hero (Left) + Recommendations & Hardware (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Air Quality General Overview (7 cols) -->
+        <article class="lg:col-span-7 surface-card p-5 sm:p-6 flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <!-- Card Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Visão geral do ambiente</span>
+                <h2 class="text-lg font-bold text-slate-900 mt-0.5">Qualidade do ar atual</h2>
               </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-white/10 text-slate-400">GPIO Pinout</span>
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                <i class="fa-regular fa-clock text-slate-400" aria-hidden="true"></i>
+                <span>Última leitura:</span>
+                <strong id="last-updated-datetime" class="font-semibold text-slate-800 tabular-nums">--/--/---- --:--:--</strong>
+              </div>
             </div>
-            
-            <p class="text-xs text-slate-400 mt-3">
-              Espelhamento do acionamento dos LEDs físicos conectados às saídas digitais do ESP32:
-            </p>
 
-            <div class="space-y-3 mt-4">
-              <!-- LED Verde (GPIO 25) -->
-              <div class="flex items-center justify-between p-3 rounded-2xl glass-subcard border border-white/5 transition hover:border-white/10">
-                <div class="flex items-center space-x-3">
-                  <span id="hw-led-green" class="w-4 h-4 rounded-full bg-slate-800 transition-all duration-300"></span>
-                  <div>
-                    <div class="text-xs font-bold text-slate-200">LED Verde</div>
-                    <div class="text-[10px] text-slate-400">Nível &lt; 2 (Ar Adequado)</div>
-                  </div>
-                </div>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/10">GPIO 25</span>
+            <!-- Main Classification Display -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div id="general-status-icon-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-100 text-slate-500 border border-slate-200 flex items-center justify-center shrink-0">
+                <i id="general-status-icon" class="fa-solid fa-spinner fa-spin text-2xl" aria-hidden="true"></i>
               </div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span id="general-status-text" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Carregando...</span>
+                  <span id="general-status-badge" class="status-badge status-neutral">Aguardando dados</span>
+                </div>
+                <p id="general-status-desc" class="text-sm text-slate-600 leading-relaxed">
+                  Sincronizando medições mais recentes dos sensores SGP30 e MQ-135 via ThingSpeak...
+                </p>
+              </div>
+            </div>
 
-              <!-- LED Amarelo (GPIO 27) -->
-              <div class="flex items-center justify-between p-3 rounded-2xl glass-subcard border border-white/5 transition hover:border-white/10">
-                <div class="flex items-center space-x-3">
-                  <span id="hw-led-yellow" class="w-4 h-4 rounded-full bg-slate-800 transition-all duration-300"></span>
-                  <div>
-                    <div class="text-xs font-bold text-slate-200">LED Amarelo</div>
-                    <div class="text-[10px] text-slate-400">Nível 2 (Atenção / Moderado)</div>
-                  </div>
-                </div>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/10">GPIO 27</span>
-              </div>
-
-              <!-- LED Vermelho (GPIO 26) -->
-              <div class="flex items-center justify-between p-3 rounded-2xl glass-subcard border border-white/5 transition hover:border-white/10">
-                <div class="flex items-center space-x-3">
-                  <span id="hw-led-red" class="w-4 h-4 rounded-full bg-slate-800 transition-all duration-300"></span>
-                  <div>
-                    <div class="text-xs font-bold text-slate-200">LED Vermelho</div>
-                    <div class="text-[10px] text-slate-400">Nível &ge; 3 (Perigo / Crítico)</div>
-                  </div>
-                </div>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/10">GPIO 26</span>
-              </div>
+            <!-- Primary Driver Callout (Which sensor is most concerning / driving status) -->
+            <div id="driver-callout" class="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-start sm:items-center gap-2.5 text-xs text-slate-700">
+              <i id="driver-icon" class="fa-solid fa-magnifying-glass-chart text-sky-600 mt-0.5 sm:mt-0 shrink-0" aria-hidden="true"></i>
+              <span id="driver-text">Identificando indicador determinante após carregamento...</span>
             </div>
           </div>
 
-          <div class="pt-4 mt-3 border-t border-white/10 text-[11px] text-slate-400 flex justify-between items-center">
-            <span>Intervalo: <strong class="text-slate-200 font-mono">20s</strong></span>
-            <span class="text-emerald-400 flex items-center gap-1 font-semibold">
-              <i class="fa-solid fa-wifi text-[10px]"></i> Wi-Fi Online
-            </span>
+          <!-- 5-Level Visual Scale -->
+          <div class="pt-4 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700">Escala de classificação (pior indicador)</span>
+              <span id="general-level-number" class="font-medium text-slate-500 tabular-nums">Nível -- de 4</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2" role="list" aria-label="Níveis de qualidade do ar">
+              <div id="scale-step-0" role="listitem" class="scale-tier">
+                <div class="scale-bar" id="bar-step-0"></div>
+                <span class="scale-label">Excelente</span>
+              </div>
+              <div id="scale-step-1" role="listitem" class="scale-tier">
+                <div class="scale-bar" id="bar-step-1"></div>
+                <span class="scale-label">Boa</span>
+              </div>
+              <div id="scale-step-2" role="listitem" class="scale-tier">
+                <div class="scale-bar" id="bar-step-2"></div>
+                <span class="scale-label">Moderada</span>
+              </div>
+              <div id="scale-step-3" role="listitem" class="scale-tier">
+                <div class="scale-bar" id="bar-step-3"></div>
+                <span class="scale-label">Ruim</span>
+              </div>
+              <div id="scale-step-4" role="listitem" class="scale-tier">
+                <div class="scale-bar" id="bar-step-4"></div>
+                <span class="scale-label">Muito ruim</span>
+              </div>
+            </div>
           </div>
+        </article>
+
+        <!-- Right Column: Contextual Guidance + Hardware Status (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+
+          <!-- Recommendations & Guidance Card -->
+          <article class="surface-card p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-clipboard-check text-emerald-600" aria-hidden="true"></i>
+                  <span>Orientações para o ambiente</span>
+                </h2>
+                <span id="status-alert-badge" class="status-badge status-neutral">Verificando</span>
+              </div>
+
+              <div id="recommendation-box" class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+                <h3 id="recommendation-title" class="text-sm font-semibold text-slate-900">Aguardando leitura</h3>
+                <p id="recommendation-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  As recomendações serão exibidas conforme a classificação recebida pelo sistema.
+                </p>
+              </div>
+            </div>
+
+            <ul id="recommendation-actions" class="space-y-2 text-xs text-slate-600">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-dot text-[10px] text-emerald-600 mt-1 shrink-0" aria-hidden="true"></i>
+                <span>Atualização automática configurada a cada 20 segundos.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Secondary Hardware & LEDs Status Card -->
+          <aside class="surface-card p-4 sm:p-5 space-y-3" aria-label="Estado do dispositivo e LEDs do ESP32">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-slate-500 text-xs" aria-hidden="true"></i>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">Estado do dispositivo (ESP32)</h2>
+              </div>
+              <span id="hw-connection-badge" class="text-[11px] font-medium text-slate-600 flex items-center gap-1.5">
+                <span id="hw-conn-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                <span id="hw-conn-text">Aguardando</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <!-- LED Verde -->
+              <div id="hw-card-green" class="led-tile">
+                <div class="flex items-center gap-2">
+                  <span id="hw-led-green" class="led-dot" aria-hidden="true"></span>
+                  <span class="text-xs font-semibold text-slate-800">Verde</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+                  <span>GPIO 25</span>
+                  <span id="hw-led-green-state" class="font-medium">Apagado</span>
+                </div>
+              </div>
+
+              <!-- LED Amarelo -->
+              <div id="hw-card-yellow" class="led-tile">
+                <div class="flex items-center gap-2">
+                  <span id="hw-led-yellow" class="led-dot" aria-hidden="true"></span>
+                  <span class="text-xs font-semibold text-slate-800">Amarelo</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+                  <span>GPIO 27</span>
+                  <span id="hw-led-yellow-state" class="font-medium">Apagado</span>
+                </div>
+              </div>
+
+              <!-- LED Vermelho -->
+              <div id="hw-card-red" class="led-tile">
+                <div class="flex items-center gap-2">
+                  <span id="hw-led-red" class="led-dot" aria-hidden="true"></span>
+                  <span class="text-xs font-semibold text-slate-800">Vermelho</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+                  <span>GPIO 26</span>
+                  <span id="hw-led-red-state" class="font-medium">Apagado</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
         </div>
-
       </div>
 
-      <!-- Real-Time Metric Cards Grid with SVG Icons, Progress Bars & Sparklines -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Card 1: eCO2 (ppm) -->
-        <div class="glass-panel rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300 group">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Dióxido de Carbono</span>
-            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
-              <!-- Custom Vector Cloud SVG -->
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z" />
-              </svg>
-            </div>
-          </div>
-          
-          <div class="mt-4 flex items-baseline justify-between">
-            <div class="flex items-baseline gap-2">
-              <span id="val-eco2" class="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">--</span>
-              <span class="text-sm font-bold text-slate-400">ppm</span>
-            </div>
-            <div id="trend-eco2-box" class="flex items-center text-xs font-semibold text-emerald-400 gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              <i id="trend-eco2-icon" class="fa-solid fa-arrow-right text-[10px]"></i>
-              <span id="trend-eco2-val">estável</span>
-            </div>
-          </div>
-
-          <!-- Sparkline Trend Chart -->
-          <div class="mt-3 h-10 w-full overflow-hidden">
-            <svg id="sparkline-eco2" class="sparkline-svg w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30">
-              <path id="sparkline-eco2-area" d="" fill="rgba(16, 185, 129, 0.1)" />
-              <path id="sparkline-eco2-line" d="" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-
-          <div class="mt-3 text-xs font-medium text-slate-400 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">Sensor SGP30 (I2C)</span>
-            <span id="status-eco2-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Normal</span>
-          </div>
-
-          <!-- Enhanced Visual Progress Bar -->
-          <div class="w-full bg-slate-950/80 h-2 rounded-full mt-2.5 overflow-hidden p-0.5 border border-white/5">
-            <div id="prog-eco2" class="neon-prog-eco2 h-full rounded-full transition-all duration-500" style="width: 25%"></div>
-          </div>
-          <div class="mt-1.5 text-[10px] text-slate-400 flex justify-between font-mono">
-            <span>400 ppm (Base)</span>
-            <span>Limite: 2500+ ppm</span>
-          </div>
-        </div>
-
-        <!-- Card 2: TVOC (ppb) -->
-        <div class="glass-panel rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300 group">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Compostos Voláteis</span>
-            <div class="w-10 h-10 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.2)]">
-              <!-- Custom Vector Flask SVG -->
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
-            </div>
-          </div>
-          
-          <div class="mt-4 flex items-baseline justify-between">
-            <div class="flex items-baseline gap-2">
-              <span id="val-tvoc" class="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">--</span>
-              <span class="text-sm font-bold text-slate-400">ppb</span>
-            </div>
-            <div id="trend-tvoc-box" class="flex items-center text-xs font-semibold text-sky-400 gap-1 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
-              <i id="trend-tvoc-icon" class="fa-solid fa-arrow-right text-[10px]"></i>
-              <span id="trend-tvoc-val">estável</span>
-            </div>
-          </div>
-
-          <!-- Sparkline Trend Chart -->
-          <div class="mt-3 h-10 w-full overflow-hidden">
-            <svg id="sparkline-tvoc" class="sparkline-svg w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30">
-              <path id="sparkline-tvoc-area" d="" fill="rgba(56, 189, 248, 0.1)" />
-              <path id="sparkline-tvoc-line" d="" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-
-          <div class="mt-3 text-xs font-medium text-slate-400 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">Sensor SGP30 (TVOC)</span>
-            <span id="status-tvoc-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Normal</span>
-          </div>
-
-          <!-- Enhanced Visual Progress Bar -->
-          <div class="w-full bg-slate-950/80 h-2 rounded-full mt-2.5 overflow-hidden p-0.5 border border-white/5">
-            <div id="prog-tvoc" class="neon-prog-tvoc h-full rounded-full transition-all duration-500" style="width: 15%"></div>
-          </div>
-          <div class="mt-1.5 text-[10px] text-slate-400 flex justify-between font-mono">
-            <span>&lt; 65 ppb (Ideal)</span>
-            <span>Limite: 2200+ ppb</span>
-          </div>
-        </div>
-
-        <!-- Card 3: MQ-135 Delta V (Volts) -->
-        <div class="glass-panel rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300 group">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Variação Tensão MQ-135</span>
-            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
-              <!-- Custom Vector Chip/Lightning SVG -->
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-          </div>
-          
-          <div class="mt-4 flex items-baseline justify-between">
-            <div class="flex items-baseline gap-2">
-              <span id="val-mq135" class="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">--</span>
-              <span class="text-sm font-bold text-slate-400">ΔV</span>
-            </div>
-            <div id="trend-mq135-box" class="flex items-center text-xs font-semibold text-amber-400 gap-1 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
-              <i id="trend-mq135-icon" class="fa-solid fa-arrow-right text-[10px]"></i>
-              <span id="trend-mq135-val">estável</span>
-            </div>
-          </div>
-
-          <!-- Sparkline Trend Chart -->
-          <div class="mt-3 h-10 w-full overflow-hidden">
-            <svg id="sparkline-mq135" class="sparkline-svg w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30">
-              <path id="sparkline-mq135-area" d="" fill="rgba(245, 158, 11, 0.1)" />
-              <path id="sparkline-mq135-line" d="" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-
-          <div class="mt-3 text-xs font-medium text-slate-400 flex items-center justify-between">
-            <span class="text-[11px] text-slate-400">ADC GPIO 34 (12-bit)</span>
-            <span id="status-mq135-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Estável</span>
-          </div>
-
-          <!-- Enhanced Visual Progress Bar -->
-          <div class="w-full bg-slate-950/80 h-2 rounded-full mt-2.5 overflow-hidden p-0.5 border border-white/5">
-            <div id="prog-mq135" class="neon-prog-mq135 h-full rounded-full transition-all duration-500" style="width: 10%"></div>
-          </div>
-          <div class="mt-1.5 text-[10px] text-slate-400 flex justify-between font-mono">
-            <span>Calibrado (Baseline)</span>
-            <span>Limite: 0.35 V</span>
-          </div>
-        </div>
-
-        <!-- Card 4: Estado do Alerta (Field 4) -->
-        <div class="glass-panel rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300 group flex flex-col justify-between">
+      <!-- ROW 2: Individual Sensor Indicators (3 Equal Cards) -->
+      <section aria-labelledby="sensors-heading" class="space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sistema de Alerta</span>
-              <div id="alert-icon-box" class="w-10 h-10 rounded-2xl bg-slate-800/80 border border-white/10 flex items-center justify-center text-slate-400 transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            <h2 id="sensors-heading" class="text-base font-bold text-slate-900">Indicadores individuais dos sensores</h2>
+            <p class="text-xs text-slate-500">A classificação geral adota o pior nível entre os três indicadores.</p>
+          </div>
+          <span class="text-xs text-slate-500">Valores referentes à última medição recebida</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Card 1: eCO2 (SGP30) -->
+          <article id="card-eco2" class="surface-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold text-slate-500">SGP30 &bull; Estimativa</span>
+                  <h3 class="text-base font-bold text-slate-900">eCO2</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span id="eco2-driver-tag" class="hidden px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Mais crítico</span>
+                  <span id="status-eco2-badge" class="status-badge status-neutral">--</span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="val-eco2" class="text-3xl font-extrabold text-slate-900 tabular-nums tracking-tight">--</span>
+                  <span class="text-sm font-semibold text-slate-500">ppm</span>
+                </div>
+                <div id="trend-eco2-box" class="trend-chip trend-neutral">
+                  <i id="trend-eco2-icon" class="fa-solid fa-minus text-[10px]" aria-hidden="true"></i>
+                  <span id="trend-eco2-val">Sem base</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500">
+                Dióxido de carbono equivalente estimado pelo sensor.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Micro Sparkline -->
+              <div class="h-9 w-full">
+                <svg id="sparkline-eco2" class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30" aria-hidden="true">
+                  <path id="sparkline-eco2-area" d="" fill="rgba(5, 150, 105, 0.1)" />
+                  <path id="sparkline-eco2-line" d="" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
+
+              <!-- Reference Range Bar -->
+              <div class="space-y-1.5">
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="prog-eco2" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span id="range-eco2-text" class="font-medium text-slate-700">Faixa: --</span>
+                  <span class="text-slate-400 tabular-nums">Crítico &ge; 2500 ppm</span>
+                </div>
+              </div>
             </div>
-            
-            <div class="mt-4">
-              <span id="val-alert" class="text-3xl sm:text-4xl font-black tracking-tight text-white">NORMAL</span>
+          </article>
+
+          <!-- Card 2: TVOC (SGP30) -->
+          <article id="card-tvoc" class="surface-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold text-slate-500">SGP30 &bull; Compostos voláteis</span>
+                  <h3 class="text-base font-bold text-slate-900">TVOC</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span id="tvoc-driver-tag" class="hidden px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Mais crítico</span>
+                  <span id="status-tvoc-badge" class="status-badge status-neutral">--</span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="val-tvoc" class="text-3xl font-extrabold text-slate-900 tabular-nums tracking-tight">--</span>
+                  <span class="text-sm font-semibold text-slate-500">ppb</span>
+                </div>
+                <div id="trend-tvoc-box" class="trend-chip trend-neutral">
+                  <i id="trend-tvoc-icon" class="fa-solid fa-minus text-[10px]" aria-hidden="true"></i>
+                  <span id="trend-tvoc-val">Sem base</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500">
+                Concentração total de compostos orgânicos voláteis no ar.
+              </p>
             </div>
 
-            <div class="mt-3 flex items-center justify-between">
-              <span class="text-[11px] text-slate-400">Gatilho Field4 / Nível</span>
-              <span id="status-alert-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Sem Disparo</span>
-            </div>
-          </div>
+            <div class="space-y-2.5">
+              <!-- Micro Sparkline -->
+              <div class="h-9 w-full">
+                <svg id="sparkline-tvoc" class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30" aria-hidden="true">
+                  <path id="sparkline-tvoc-area" d="" fill="rgba(2, 132, 199, 0.1)" />
+                  <path id="sparkline-tvoc-line" d="" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
 
-          <div class="mt-6">
-            <!-- Alert Indicator Bar -->
-            <div class="w-full bg-slate-950/80 h-2 rounded-full overflow-hidden p-0.5 border border-white/5">
-              <div id="prog-alert" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              <!-- Reference Range Bar -->
+              <div class="space-y-1.5">
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="prog-tvoc" class="h-full rounded-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span id="range-tvoc-text" class="font-medium text-slate-700">Faixa: --</span>
+                  <span class="text-slate-400 tabular-nums">Crítico &ge; 2200 ppb</span>
+                </div>
+              </div>
             </div>
-            <div class="mt-1.5 text-[10px] text-slate-400 flex justify-between font-mono">
-              <span>Alerta se Nível &ge; 2</span>
-              <span>Disparo Automático</span>
+          </article>
+
+          <!-- Card 3: MQ-135 Delta V -->
+          <article id="card-mq135" class="surface-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold text-slate-500">MQ-135 &bull; Linha de base</span>
+                  <h3 class="text-base font-bold text-slate-900">MQ-135 (&Delta;V)</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span id="mq135-driver-tag" class="hidden px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Mais crítico</span>
+                  <span id="status-mq135-badge" class="status-badge status-neutral">--</span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="val-mq135" class="text-3xl font-extrabold text-slate-900 tabular-nums tracking-tight">--</span>
+                  <span class="text-sm font-semibold text-slate-500">V</span>
+                </div>
+                <div id="trend-mq135-box" class="trend-chip trend-neutral">
+                  <i id="trend-mq135-icon" class="fa-solid fa-minus text-[10px]" aria-hidden="true"></i>
+                  <span id="trend-mq135-val">Sem base</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500">
+                Variação de tensão elétrica em relação à linha de base calibrada.
+              </p>
             </div>
-          </div>
+
+            <div class="space-y-2.5">
+              <!-- Micro Sparkline -->
+              <div class="h-9 w-full">
+                <svg id="sparkline-mq135" class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 30" aria-hidden="true">
+                  <path id="sparkline-mq135-area" d="" fill="rgba(13, 148, 136, 0.1)" />
+                  <path id="sparkline-mq135-line" d="" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <!-- Reference Range Bar -->
+              <div class="space-y-1.5">
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="prog-mq135" class="h-full rounded-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span id="range-mq135-text" class="font-medium text-slate-700">Faixa: --</span>
+                  <span class="text-slate-400 tabular-nums">Crítico &ge; 0,35 V</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
         </div>
+      </section>
 
-      </div>
-
-      <!-- Dynamic Chart Section with Glassmorphism -->
-      <div class="rounded-3xl glass-panel p-6 sm:p-7 shadow-2xl relative overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+      <!-- ROW 3: Temporal Evolution Charts (3 Separate Charts + Period Filter) -->
+      <section aria-labelledby="charts-heading" class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2.5">
-              <i class="fa-solid fa-chart-area text-emerald-400"></i>
-              Série Temporal de Telemetria (Últimas 30 Leituras)
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Telemetria em tempo real sincronizada com o canal ThingSpeak #3577130</p>
+            <h2 id="charts-heading" class="text-base font-bold text-slate-900">Evolução temporal dos indicadores</h2>
+            <p id="charts-period-summary" class="text-xs text-slate-500 mt-0.5">
+              Carregando janela de medições do canal ThingSpeak...
+            </p>
           </div>
 
-          <!-- Dataset Visibility Controls with Pill Styling -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="toggle-eco2" class="chart-toggle-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition shadow-sm" onclick="toggleDataset(0)">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5 shadow-[0_0_6px_#10b981]"></span> eCO2 (ppm)
-            </button>
-            <button id="toggle-tvoc" class="chart-toggle-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 transition shadow-sm" onclick="toggleDataset(1)">
-              <span class="inline-block w-2 h-2 rounded-full bg-sky-400 mr-1.5 shadow-[0_0_6px_#38bdf8]"></span> TVOC (ppb)
-            </button>
-            <button id="toggle-mq135" class="chart-toggle-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition shadow-sm" onclick="toggleDataset(2)">
-              <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5 shadow-[0_0_6px_#f59e0b]"></span> MQ-135 (ΔV)
-            </button>
+          <!-- Sample Window Filter -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtro de período das medições">
+            <span class="text-xs text-slate-500 mr-1">Exibir:</span>
+            <button type="button" data-results="15" class="period-filter-btn" onclick="setSampleWindow(15)">15 leituras</button>
+            <button type="button" data-results="30" class="period-filter-btn active" onclick="setSampleWindow(30)">30 leituras</button>
+            <button type="button" data-results="60" class="period-filter-btn" onclick="setSampleWindow(60)">60 leituras</button>
+            <button type="button" data-results="100" class="period-filter-btn" onclick="setSampleWindow(100)">100 leituras</button>
           </div>
         </div>
 
-        <!-- Canvas Container -->
-        <div class="relative w-full h-80 sm:h-96 mt-5">
-          <canvas id="airQualityChart"></canvas>
-          <div id="chart-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md z-10 transition-opacity duration-300 rounded-2xl">
-            <div class="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-400 rounded-full animate-spin shadow-[0_0_15px_rgba(16,185,129,0.3)]"></div>
-            <p class="text-xs text-slate-300 mt-3 font-semibold tracking-wide">Sincronizando telemetria ThingSpeak...</p>
+        <!-- 3 Individual Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 relative">
+          <!-- Loading Overlay -->
+          <div id="chart-loader" class="absolute inset-0 bg-white/90 z-10 flex flex-col items-center justify-center rounded-xl transition-opacity duration-200">
+            <div class="w-8 h-8 border-2 border-slate-200 border-t-emerald-600 rounded-full animate-spin"></div>
+            <p class="text-xs font-medium text-slate-600 mt-2.5">Carregando séries temporais...</p>
+          </div>
+
+          <!-- Chart 1: eCO2 -->
+          <div class="chart-panel">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                  eCO2 (ppm)
+                </h3>
+                <p class="text-[11px] text-slate-500">Limite adequado: &lt; 1000 ppm</p>
+              </div>
+              <span id="chart-stat-eco2" class="text-[11px] font-medium text-slate-600 tabular-nums text-right">--</span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="chartEco2" aria-label="Gráfico de evolução temporal do eCO2 em ppm"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: TVOC -->
+          <div class="chart-panel">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-600" aria-hidden="true"></span>
+                  TVOC (ppb)
+                </h3>
+                <p class="text-[11px] text-slate-500">Limite adequado: &lt; 220 ppb</p>
+              </div>
+              <span id="chart-stat-tvoc" class="text-[11px] font-medium text-slate-600 tabular-nums text-right">--</span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="chartTvoc" aria-label="Gráfico de evolução temporal do TVOC em ppb"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: MQ-135 -->
+          <div class="chart-panel">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal-600" aria-hidden="true"></span>
+                  MQ-135 &Delta;V (V)
+                </h3>
+                <p class="text-[11px] text-slate-500">Limite adequado: &lt; 0,10 V</p>
+              </div>
+              <span id="chart-stat-mq135" class="text-[11px] font-medium text-slate-600 tabular-nums text-right">--</span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="chartMq135" aria-label="Gráfico de evolução temporal da variação de tensão do MQ-135 em Volts"></canvas>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
     </section>
 
-    <!-- ========================================== -->
-    <!-- TAB 2: HISTÓRICO DE MEDIÇÕES               -->
-    <!-- ========================================== -->
-    <section id="view-history" class="hidden space-y-6">
-      
-      <!-- Metrics Summary of the 30 samples -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="rounded-2xl glass-panel p-4.5">
-          <div class="text-xs font-semibold text-slate-400">Total de Amostras</div>
-          <div id="hist-total-samples" class="text-2xl sm:text-3xl font-black font-mono text-white mt-1">30</div>
-          <div class="text-[10px] text-slate-400 mt-1">Últimos feeds gravados</div>
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MEDIÇÕES (HISTÓRICO)                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-history" class="hidden space-y-6" role="tabpanel" aria-labelledby="tab-history">
+
+      <!-- Period Summary Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card p-4">
+          <div class="text-xs font-medium text-slate-500">Amostras carregadas</div>
+          <div id="hist-total-samples" class="text-2xl font-bold text-slate-900 tabular-nums mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">Registros do período</div>
         </div>
-        <div class="rounded-2xl glass-panel p-4.5">
-          <div class="text-xs font-semibold text-slate-400">Média eCO2</div>
-          <div id="hist-avg-eco2" class="text-2xl sm:text-3xl font-black font-mono text-emerald-400 mt-1">--</div>
-          <div class="text-[10px] text-slate-400 mt-1">ppm no período</div>
+        <div class="surface-card p-4">
+          <div class="text-xs font-medium text-slate-500">Média de eCO2</div>
+          <div id="hist-avg-eco2" class="text-2xl font-bold text-emerald-700 tabular-nums mt-1">--</div>
+          <div class="text-xs text-slate-500 mt-0.5">ppm estimado (SGP30)</div>
         </div>
-        <div class="rounded-2xl glass-panel p-4.5">
-          <div class="text-xs font-semibold text-slate-400">Pico de TVOC</div>
-          <div id="hist-peak-tvoc" class="text-2xl sm:text-3xl font-black font-mono text-sky-400 mt-1">--</div>
-          <div class="text-[10px] text-slate-400 mt-1">ppb detectado</div>
+        <div class="surface-card p-4">
+          <div class="text-xs font-medium text-slate-500">Pico de TVOC</div>
+          <div id="hist-peak-tvoc" class="text-2xl font-bold text-sky-700 tabular-nums mt-1">--</div>
+          <div class="text-xs text-slate-500 mt-0.5">ppb máximo registrado</div>
         </div>
-        <div class="rounded-2xl glass-panel p-4.5">
-          <div class="text-xs font-semibold text-slate-400">Total de Alertas</div>
-          <div id="hist-alert-count" class="text-2xl sm:text-3xl font-black font-mono text-amber-400 mt-1">0</div>
-          <div class="text-[10px] text-slate-400 mt-1">Eventos &ge; Moderado</div>
+        <div class="surface-card p-4">
+          <div class="text-xs font-medium text-slate-500">Leituras em alerta</div>
+          <div id="hist-alert-count" class="text-2xl font-bold text-slate-900 tabular-nums mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">Classificação &ge; Moderada</div>
         </div>
       </div>
 
-      <!-- History Table Container -->
-      <div class="rounded-3xl glass-panel shadow-2xl overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- History Table Card -->
+      <div class="surface-card overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-emerald-400"></i>
-              Log Detalhado das Medições
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Histórico sequencial das últimas 30 requisições do ESP32</p>
+            <h2 class="text-base font-bold text-slate-900">Histórico de medições</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Registros sincronizados do canal ThingSpeak #3577130</p>
           </div>
-          <button id="btn-export-csv" class="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-xs font-bold text-slate-200 transition flex items-center gap-2 shadow-sm self-start sm:self-auto active:scale-95">
-            <i class="fa-solid fa-download text-emerald-400"></i>
-            Exportar CSV
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Level Filter -->
+            <label for="history-level-filter" class="sr-only">Filtrar por classificação</label>
+            <select id="history-level-filter" class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="all">Todas as classificações</option>
+              <option value="adequate">Adequadas (Excelente / Boa)</option>
+              <option value="alert">Com alerta (Moderada ou pior)</option>
+              <option value="0">Apenas Excelente</option>
+              <option value="1">Apenas Boa</option>
+              <option value="2">Apenas Moderada</option>
+              <option value="3">Apenas Ruim</option>
+              <option value="4">Apenas Muito ruim</option>
+            </select>
+
+            <!-- Sort Order -->
+            <button id="btn-history-sort" type="button" class="h-9 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 inline-flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-arrow-down-wide-short text-slate-500" aria-hidden="true"></i>
+              <span id="history-sort-label">Mais recentes</span>
+            </button>
+
+            <!-- Export CSV -->
+            <button id="btn-export-csv" type="button" class="h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-2 transition">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <span>Exportar CSV</span>
+            </button>
+          </div>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-950/80 text-slate-400 uppercase font-mono tracking-wider border-b border-white/10">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase tracking-wider">
               <tr>
-                <th class="py-3.5 px-4 font-bold">ID</th>
-                <th class="py-3.5 px-4 font-bold">Horário (pt-BR)</th>
-                <th class="py-3.5 px-4 font-bold">eCO2 (ppm)</th>
-                <th class="py-3.5 px-4 font-bold">TVOC (ppb)</th>
-                <th class="py-3.5 px-4 font-bold">MQ-135 (ΔV)</th>
-                <th class="py-3.5 px-4 font-bold">Alerta (F4)</th>
-                <th class="py-3.5 px-4 font-bold">Nível Geral</th>
+                <th scope="col" class="py-3 px-4 font-semibold">ID</th>
+                <th scope="col" class="py-3 px-4 font-semibold">Data e horário</th>
+                <th scope="col" class="py-3 px-4 font-semibold text-right">eCO2 (ppm)</th>
+                <th scope="col" class="py-3 px-4 font-semibold text-right">TVOC (ppb)</th>
+                <th scope="col" class="py-3 px-4 font-semibold text-right">MQ-135 (&Delta;V)</th>
+                <th scope="col" class="py-3 px-4 font-semibold">Alerta (F4)</th>
+                <th scope="col" class="py-3 px-4 font-semibold">Classificação geral</th>
               </tr>
             </thead>
-            <tbody id="history-table-body" class="divide-y divide-white/5 font-mono">
+            <tbody id="history-table-body" class="divide-y divide-slate-100">
               <tr>
-                <td colspan="7" class="py-8 text-center text-slate-400 font-sans">
+                <td colspan="7" class="py-10 text-center text-slate-500 text-xs">
                   Carregando registros do ThingSpeak...
                 </td>
               </tr>
@@ -597,187 +710,117 @@
 
     </section>
 
-    <!-- ========================================== -->
-    <!-- TAB 3: PAINEL DE ALERTAS                   -->
-    <!-- ========================================== -->
-    <section id="view-alerts" class="hidden space-y-6">
+    <!-- ===================================================================== -->
+    <!-- TAB 3: ALERTAS                                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-alerts" class="hidden space-y-6" role="tabpanel" aria-labelledby="tab-alerts">
 
-      <!-- Alerts Overview & Incident Log -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- Left: Incident Log (2 cols) -->
-        <div class="lg:col-span-2 rounded-3xl glass-panel p-6 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <!-- Alerts Feed (7 cols) -->
+        <div class="lg:col-span-7 surface-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-                <i class="fa-solid fa-bell text-amber-400"></i>
-                Registro de Ocorrências e Incidentes
-              </h3>
-              <p class="text-xs text-slate-400 mt-0.5">Leituras que acionaram o estado de alerta (Field4 == 1 ou Nível &ge; 2)</p>
+              <h2 class="text-base font-bold text-slate-900">Central de alertas</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Ocorrências com Field 4 = 1 ou nível geral &ge; Moderada</p>
             </div>
-            <span id="alerts-summary-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-900 border border-white/10 text-slate-300">
-              Nenhuma anomalia
-            </span>
-          </div>
-
-          <div id="alerts-log-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-2">
-            <!-- Dynamically populated or empty placeholder -->
-            <div class="text-center py-12 text-slate-400 text-xs">
-              <i class="fa-solid fa-circle-check text-emerald-400 text-3xl mb-2"></i>
-              <p class="font-medium text-slate-200">Nenhum alerta crítico registrado nas últimas 30 medições.</p>
-              <p class="text-[11px] text-slate-500 mt-1">Ambiente mantido em níveis satisfatórios.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Threshold Rules Reference (1 col) -->
-        <div class="rounded-3xl glass-panel p-6 shadow-2xl space-y-5">
-          <div class="pb-3 border-b border-white/10">
-            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
-              <i class="fa-solid fa-scale-balanced text-sky-400"></i>
-              Matriz de Limites & Classificação
-            </h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">Parâmetros calibrados no firmware C++ do ESP32</p>
-          </div>
-
-          <!-- Limites TVOC -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-slate-300">
-              <span>TVOC (SGP30)</span>
-              <span class="font-mono text-[11px] text-sky-400">ppb</span>
-            </div>
-            <div class="text-[11px] space-y-1 text-slate-300 font-mono glass-subcard p-3 rounded-2xl border border-white/5">
-              <div class="flex justify-between"><span class="text-emerald-400 font-bold">&bull; Excelente:</span> <span>&lt; 65 ppb</span></div>
-              <div class="flex justify-between"><span class="text-sky-400 font-bold">&bull; Boa:</span> <span>65 - 219 ppb</span></div>
-              <div class="flex justify-between"><span class="text-amber-400 font-bold">&bull; Moderada:</span> <span>220 - 659 ppb</span></div>
-              <div class="flex justify-between"><span class="text-orange-400 font-bold">&bull; Ruim:</span> <span>660 - 2199 ppb</span></div>
-              <div class="flex justify-between"><span class="text-rose-400 font-bold">&bull; Muito Ruim:</span> <span>&ge; 2200 ppb</span></div>
+            <div class="flex items-center gap-2">
+              <label for="alerts-level-filter" class="sr-only">Filtrar alertas por gravidade</label>
+              <select id="alerts-level-filter" class="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="all">Todos os alertas</option>
+                <option value="2">Moderada</option>
+                <option value="3">Ruim</option>
+                <option value="4">Muito ruim</option>
+              </select>
+              <span id="alerts-summary-tag" class="status-badge status-neutral">0 eventos</span>
             </div>
           </div>
 
-          <!-- Limites eCO2 -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-slate-300">
-              <span>eCO2 (SGP30)</span>
-              <span class="font-mono text-[11px] text-emerald-400">ppm</span>
+          <div id="alerts-log-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+            <div class="text-center py-10 text-slate-500 text-xs">
+              Carregando histórico de alertas...
             </div>
-            <div class="text-[11px] space-y-1 text-slate-300 font-mono glass-subcard p-3 rounded-2xl border border-white/5">
-              <div class="flex justify-between"><span class="text-emerald-400 font-bold">&bull; Excelente:</span> <span>&lt; 600 ppm</span></div>
-              <div class="flex justify-between"><span class="text-sky-400 font-bold">&bull; Boa:</span> <span>600 - 999 ppm</span></div>
-              <div class="flex justify-between"><span class="text-amber-400 font-bold">&bull; Moderada:</span> <span>1000 - 1499 ppm</span></div>
-              <div class="flex justify-between"><span class="text-orange-400 font-bold">&bull; Ruim:</span> <span>1500 - 2499 ppm</span></div>
-              <div class="flex justify-between"><span class="text-rose-400 font-bold">&bull; Muito Ruim:</span> <span>&ge; 2500 ppm</span></div>
-            </div>
-          </div>
-
-          <!-- Limites MQ-135 Delta V -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-slate-300">
-              <span>MQ-135 (Δ Tensão)</span>
-              <span class="font-mono text-[11px] text-amber-400">Volts</span>
-            </div>
-            <div class="text-[11px] space-y-1 text-slate-300 font-mono glass-subcard p-3 rounded-2xl border border-white/5">
-              <div class="flex justify-between"><span class="text-emerald-400 font-bold">&bull; Excelente:</span> <span>&lt; 0.05 V</span></div>
-              <div class="flex justify-between"><span class="text-sky-400 font-bold">&bull; Boa:</span> <span>0.05 - 0.09 V</span></div>
-              <div class="flex justify-between"><span class="text-amber-400 font-bold">&bull; Moderada:</span> <span>0.10 - 0.19 V</span></div>
-              <div class="flex justify-between"><span class="text-orange-400 font-bold">&bull; Ruim:</span> <span>0.20 - 0.34 V</span></div>
-              <div class="flex justify-between"><span class="text-rose-400 font-bold">&bull; Muito Ruim:</span> <span>&ge; 0.35 V</span></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Action Protocol & Safety Recommendations -->
-      <div class="rounded-3xl glass-panel p-6 sm:p-7 shadow-2xl">
-        <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-          Protocolo de Contingência e Mitigação
-        </h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-5 rounded-2xl glass-subcard border border-white/5 space-y-2">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-sm border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
-              01
-            </div>
-            <h4 class="text-xs font-bold text-slate-200">Ventilação Ativa</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Em caso de nível Moderado ou superior, promova renovação de ar imediata abrindo janelas e ativando exaustores mecânicos.
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl glass-subcard border border-white/5 space-y-2">
-            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm border border-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
-              02
-            </div>
-            <h4 class="text-xs font-bold text-slate-200">Investigação de Fontes</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Verifique a presença de solventes, aerossóis, tintas, queima de gás de cozinha ou vazamentos nos arredores do sensor MQ-135 e SGP30.
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl glass-subcard border border-white/5 space-y-2">
-            <div class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold text-sm border border-rose-500/20 shadow-[0_0_10px_rgba(244,63,94,0.2)]">
-              03
-            </div>
-            <h4 class="text-xs font-bold text-slate-200">Evacuação Preventiva</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Se o status atingir "MUITO RUIM" persistente por mais de 3 ciclos (60s), evacue o recinto e mantenha monitoramento remoto pelo dashboard.
-            </p>
           </div>
         </div>
-      </div>
 
-    </section>
-              <div class="flex justify-between"><span class="text-cyan-400">&bull; Boa:</span> <span>0.05 - 0.09 V</span></div>
-              <div class="flex justify-between"><span class="text-amber-400">&bull; Moderada:</span> <span>0.10 - 0.19 V</span></div>
-              <div class="flex justify-between"><span class="text-orange-400">&bull; Ruim:</span> <span>0.20 - 0.34 V</span></div>
-              <div class="flex justify-between"><span class="text-red-400">&bull; Muito Ruim:</span> <span>&ge; 0.35 V</span></div>
+        <!-- Reference Matrix & Guidelines (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Unified Threshold Reference Table -->
+          <div class="surface-card p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Critérios de classificação</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Faixas adotadas pelo firmware do ESP32 (pior caso prevalece)</p>
             </div>
-          </div>
 
-        </div>
-
-      </div>
-
-      <!-- Action Protocol & Safety Recommendations -->
-      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-xl">
-        <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-          Protocolo de Contingência e Mitigação
-        </h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-sm">
-              01
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th scope="col" class="py-2 px-2.5 font-semibold">Nível</th>
+                    <th scope="col" class="py-2 px-2.5 font-semibold">eCO2</th>
+                    <th scope="col" class="py-2 px-2.5 font-semibold">TVOC</th>
+                    <th scope="col" class="py-2 px-2.5 font-semibold">MQ-135</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 tabular-nums">
+                  <tr>
+                    <td class="py-2.5 px-2.5"><span class="status-badge status-level-0">Excelente</span></td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&lt; 600</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&lt; 65</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&lt; 0,05 V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5"><span class="status-badge status-level-1">Boa</span></td>
+                    <td class="py-2.5 px-2.5 text-slate-700">600–999</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">65–219</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">0,05–0,09 V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5"><span class="status-badge status-level-2">Moderada</span></td>
+                    <td class="py-2.5 px-2.5 text-slate-700">1000–1499</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">220–659</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">0,10–0,19 V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5"><span class="status-badge status-level-3">Ruim</span></td>
+                    <td class="py-2.5 px-2.5 text-slate-700">1500–2499</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">660–2199</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">0,20–0,34 V</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5"><span class="status-badge status-level-4">Muito ruim</span></td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&ge; 2500</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&ge; 2200</td>
+                    <td class="py-2.5 px-2.5 text-slate-700">&ge; 0,35 V</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <h4 class="text-xs font-bold text-slate-200">Ventilação Ativa</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Em caso de nível Moderado ou superior, promova renovação de ar imediata abrindo janelas e ativando exaustores mecânicos.
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Unidades: eCO2 estimado em ppm, TVOC em ppb e MQ-135 como variação de tensão (&Delta;V) sobre a linha de base calibrada.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
-              02
+          <!-- Recommended Actions Guide -->
+          <div class="surface-card p-5 sm:p-6 space-y-3.5">
+            <h2 class="text-base font-bold text-slate-900">Guia de ação por condição</h2>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                <div class="font-semibold text-emerald-900">Excelente ou Boa (Níveis 0–1)</div>
+                <p class="text-emerald-800 mt-0.5 leading-relaxed">Ambiente dentro das faixas consideradas adequadas. Manter acompanhamento regular.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50/80 border border-amber-200">
+                <div class="font-semibold text-amber-900">Moderada (Nível 2)</div>
+                <p class="text-amber-800 mt-0.5 leading-relaxed">Acompanhe a evolução dos indicadores, observe possíveis fontes próximas e favoreça a ventilação do espaço.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-red-50/80 border border-red-200">
+                <div class="font-semibold text-red-900">Ruim ou Muito ruim (Níveis 3–4)</div>
+                <p class="text-red-800 mt-0.5 leading-relaxed">Investigue possíveis fontes de poluição (solventes, fumaça, baixa renovação de ar) e priorize a ventilação imediata do ambiente.</p>
+              </div>
             </div>
-            <h4 class="text-xs font-bold text-slate-200">Investigação de Fontes</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Verifique a presença de solventes, aerossóis, tintas, queima de gás de cozinha ou vazamentos nos arredores do sensor MQ-135 e SGP30.
-            </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center font-bold text-sm">
-              03
-            </div>
-            <h4 class="text-xs font-bold text-slate-200">Evacuação Preventiva</h4>
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Se o status atingir "MUITO RUIM" persistente por mais de 3 ciclos (60s), evacue o recinto e mantenha monitoramento remoto pelo dashboard.
-            </p>
-          </div>
         </div>
       </div>
 
@@ -785,24 +828,26 @@
 
   </main>
 
-  <!-- Application Footer -->
-  <footer class="mt-auto border-t border-slate-800 bg-slate-950/80 text-slate-400 text-xs py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center space-x-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span class="font-medium text-slate-300">Smart Air IoT &bull; ESP32 &amp; ThingSpeak</span>
-        <span class="text-slate-600">|</span>
-        <span class="text-slate-400">SGP30 &amp; MQ-135 Dual Sensor Architecture</span>
+  <!-- ======================================================================= -->
+  <!-- FOOTER                                                                  -->
+  <!-- ======================================================================= -->
+  <footer class="mt-auto border-t border-slate-200 bg-white text-slate-500 text-xs py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-semibold text-slate-700">Smart Air</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>ESP32, SGP30 e MQ-135</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>Atualização automática a cada 20s</span>
       </div>
-
-      <div class="flex items-center space-x-4">
-        <a href="https://github.com/milarocha30/Monitoramento-Qualidade-do-Ar-Esp32" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition flex items-center gap-1.5">
-          <i class="fa-brands fa-github text-sm"></i>
-          <span>GitHub Repo</span>
+      <div class="flex items-center gap-4">
+        <a href="https://thingspeak.com/channels/3577130" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 transition inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+          <span>Canal ThingSpeak #3577130</span>
         </a>
-        <a href="https://thingspeak.com/channels/3577130" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-emerald-400 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-tower-broadcast text-sm"></i>
-          <span>ThingSpeak #3577130</span>
+        <a href="https://github.com/milarocha30/Monitoramento-Qualidade-do-Ar-Esp32" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition inline-flex items-center gap-1.5">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>Repositório</span>
         </a>
       </div>
     </div>
